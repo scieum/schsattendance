@@ -1,6 +1,6 @@
 import svgPaths from "../../imports/svg-4wcy67qoze";
 const img1RemovebgPreview1 = `${import.meta.env.BASE_URL}mascot-2f.png`;
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useLayoutEffect } from "react";
 import { useGoogleSheet, SeatData } from "./useGoogleSheet";
 import { useResponsiveScale } from "./useResponsiveScale";
 import { useAutoPeriod } from "./useAutoPeriod";
@@ -279,42 +279,30 @@ function Footer() {
   );
 }
 
-// 2F 좌석 배치: 상단 14개(64~77), 왼쪽 세로 4개(63~60), 하단 11개(59~49)
+// 2F 좌석 배치 (2026-2학기 좌석배치도 기준, 총 45석: 57~101번) - 가로/세로 반전
+// row1: 왼쪽 벽(57~66), row2~7: 상단 벽(67~72)+하단 안쪽열(86~89), row4~5: 안쪽 2열 책상(90~101), row8: 오른쪽 벽(73~85)
 const SEAT_POSITIONS_2F: { num: number; col: number; row: number }[] = [
-  // Top row (columns 1-14, row 1)
-  { num: 64, col: 1,  row: 1 },
-  { num: 65, col: 2,  row: 1 },
-  { num: 66, col: 3,  row: 1 },
-  { num: 67, col: 4,  row: 1 },
-  { num: 68, col: 5,  row: 1 },
-  { num: 69, col: 6,  row: 1 },
-  { num: 70, col: 7,  row: 1 },
-  { num: 71, col: 8,  row: 1 },
-  { num: 72, col: 9,  row: 1 },
-  { num: 73, col: 10, row: 1 },
-  { num: 74, col: 11, row: 1 },
-  { num: 75, col: 12, row: 1 },
-  { num: 76, col: 13, row: 1 },
-  { num: 77, col: 14, row: 1 },
-  // Left column (column 1, rows 2-5)
-  { num: 63, col: 1, row: 2 },
-  { num: 62, col: 1, row: 3 },
-  { num: 61, col: 1, row: 4 },
-  { num: 60, col: 1, row: 5 },
-  // Bottom row (columns 1-11, row 6)
-  { num: 59, col: 1,  row: 6 },
-  { num: 58, col: 2,  row: 6 },
-  { num: 57, col: 3,  row: 6 },
-  { num: 56, col: 4,  row: 6 },
-  { num: 55, col: 5,  row: 6 },
-  { num: 54, col: 6,  row: 6 },
-  { num: 53, col: 7,  row: 6 },
-  { num: 52, col: 8,  row: 6 },
-  { num: 51, col: 9,  row: 6 },
-  { num: 50, col: 10, row: 6 },
-  { num: 49, col: 11, row: 6 },
+  { num: 67, col: 1, row: 2 }, { num: 68, col: 1, row: 3 }, { num: 69, col: 1, row: 4 }, { num: 70, col: 1, row: 5 }, { num: 71, col: 1, row: 6 }, { num: 72, col: 1, row: 7 },
+  { num: 66, col: 2, row: 1 }, { num: 73, col: 2, row: 8 },
+  { num: 65, col: 3, row: 1 }, { num: 95, col: 3, row: 4 }, { num: 96, col: 3, row: 5 }, { num: 74, col: 3, row: 8 },
+  { num: 64, col: 4, row: 1 }, { num: 94, col: 4, row: 4 }, { num: 97, col: 4, row: 5 }, { num: 75, col: 4, row: 8 },
+  { num: 63, col: 5, row: 1 }, { num: 93, col: 5, row: 4 }, { num: 98, col: 5, row: 5 }, { num: 76, col: 5, row: 8 },
+  { num: 62, col: 6, row: 1 }, { num: 77, col: 6, row: 8 },
+  { num: 61, col: 7, row: 1 }, { num: 92, col: 7, row: 4 }, { num: 99, col: 7, row: 5 }, { num: 78, col: 7, row: 8 },
+  { num: 60, col: 8, row: 1 }, { num: 91, col: 8, row: 4 }, { num: 100, col: 8, row: 5 }, { num: 79, col: 8, row: 8 },
+  { num: 59, col: 9, row: 1 }, { num: 80, col: 9, row: 8 },
+  { num: 58, col: 10, row: 1 }, { num: 90, col: 10, row: 4 }, { num: 101, col: 10, row: 5 }, { num: 81, col: 10, row: 8 },
+  { num: 57, col: 11, row: 1 }, { num: 82, col: 11, row: 8 },
+  { num: 83, col: 12, row: 8 },
+  { num: 84, col: 13, row: 8 },
+  { num: 89, col: 14, row: 3 }, { num: 88, col: 14, row: 4 }, { num: 87, col: 14, row: 5 }, { num: 86, col: 14, row: 6 }, { num: 85, col: 14, row: 8 },
 ];
-const ALL_SEATS = SEAT_POSITIONS_2F.map((p) => p.num); // 총 29개
+// 출입문 위치 (위쪽 벽 오른쪽, 12~14열)
+const ENTRANCE_2F = { row: 1, colStart: 12, colEnd: 14 };
+const ALL_SEATS = SEAT_POSITIONS_2F.map((p) => p.num); // 총 45개
+
+const GRID_NATURAL_WIDTH = 14 * 104.434 + 13 * 8;
+const GRID_NATURAL_HEIGHT = 8 * 91.379 + 7 * 8;
 
 export default function Floor2({ onNavigateBack }: Floor2Props) {
   const { selectedPeriod, setSelectedPeriod } = useAutoPeriod();
@@ -325,6 +313,17 @@ export default function Floor2({ onNavigateBack }: Floor2Props) {
   const { data: sheetData, unavailableMap, loading, error } = useGoogleSheet("Weekly(2F)");
   const { scale } = useResponsiveScale({ baseWidth: 1920, baseHeight: 1080 });
   const initializedRef = useRef(false);
+  const gridWrapperRef = useRef<HTMLDivElement>(null);
+  const [gridScale, setGridScale] = useState(1);
+
+  useLayoutEffect(() => {
+    const wrapper = gridWrapperRef.current;
+    if (!wrapper || loading) return;
+    const availH = wrapper.clientHeight;
+    const availW = wrapper.clientWidth;
+    const s = Math.min(availH / GRID_NATURAL_HEIGHT, availW / GRID_NATURAL_WIDTH, 1);
+    setGridScale(s);
+  }, [loading]);
 
   useEffect(() => {
     if (!loading && !initializedRef.current) {
@@ -444,32 +443,41 @@ export default function Floor2({ onNavigateBack }: Floor2Props) {
             >
               {/* Word Container */}
               <div
-                className="flex flex-col flex-1 gap-[28px] px-[20px] py-[20px] relative w-full"
+                className="flex flex-col flex-1 min-h-0 gap-[28px] px-[20px] py-[20px] relative w-full items-center"
                 data-name="Word Container"
               >
                 <StateBar selectedPeriod={selectedPeriod} onSelectPeriod={setSelectedPeriod} />
-                
-                {/* Seats Layout - 2F Grid */}
-                <div style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(14, 1fr)',
-                  gridTemplateRows: 'repeat(6, auto)',
-                  gap: '8px',
-                  width: '100%',
-                }}>
-                  {SEAT_POSITIONS_2F.map(({ num, col, row }) => (
-                    <div key={num} style={{ gridColumn: col, gridRow: row, display: 'flex', justifyContent: 'center' }}>
-                      <Seat
-                        seatNumber={num}
-                        studentData={sheetData[num]}
-                        status={currentStatuses[num] || "none"}
-                        onPresent={() => handlePresent(num)}
-                        onAbsent={() => handleAbsent(num)}
-                        disabled={isEmptySeat(sheetData[num])}
-                        blocked={!isEmptySeat(sheetData[num]) && isBlocked(num)}
-                      />
+
+                {/* Grid Area - auto-scale to fit */}
+                <div ref={gridWrapperRef} className="flex-1 min-h-0 w-full flex items-center justify-center overflow-hidden">
+                  <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(14, auto)',
+                    gridTemplateRows: 'repeat(8, auto)',
+                    gap: '8px',
+                    transform: `scale(${gridScale})`,
+                    transformOrigin: 'center center',
+                  }}>
+                    {SEAT_POSITIONS_2F.map(({ num, col, row }) => (
+                      <div key={num} style={{ gridColumn: col, gridRow: row }}>
+                        <Seat
+                          seatNumber={num}
+                          studentData={sheetData[num]}
+                          status={currentStatuses[num] || "none"}
+                          onPresent={() => handlePresent(num)}
+                          onAbsent={() => handleAbsent(num)}
+                          disabled={isEmptySeat(sheetData[num])}
+                          blocked={!isEmptySeat(sheetData[num]) && isBlocked(num)}
+                        />
+                      </div>
+                    ))}
+                    <div
+                      style={{ gridRow: ENTRANCE_2F.row, gridColumn: `${ENTRANCE_2F.colStart} / ${ENTRANCE_2F.colEnd + 1}` }}
+                      className="flex items-center justify-center rounded-[4px] border-2 border-black/20 bg-white/30 h-[91.379px]"
+                    >
+                      <p className="font-['Pretendard:SemiBold',sans-serif] text-[14px] text-black/40">출입문</p>
                     </div>
-                  ))}
+                  </div>
                 </div>
               </div>
 

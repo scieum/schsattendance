@@ -1,6 +1,6 @@
 import svgPaths from "../../imports/svg-gd55q8d204";
 const img1RemovebgPreview1 = `${import.meta.env.BASE_URL}mascot-1f3f.png`;
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useLayoutEffect } from "react";
 import { useGoogleSheet, SeatData } from "./useGoogleSheet";
 import { useResponsiveScale } from "./useResponsiveScale";
 import { useAutoPeriod } from "./useAutoPeriod";
@@ -255,39 +255,6 @@ function Seat({
   );
 }
 
-function SeatRow({
-  seats,
-  sheetData,
-  statuses,
-  onPresent,
-  onAbsent,
-  isBlocked,
-}: {
-  seats: number[];
-  sheetData: Record<number, SeatData>;
-  statuses: Record<number, SeatStatus>;
-  onPresent: (num: number) => void;
-  onAbsent: (num: number) => void;
-  isBlocked: (num: number) => boolean;
-}) {
-  return (
-    <div className="content-stretch flex gap-[8px] items-center relative shrink-0">
-      {seats.map((num) => (
-        <Seat
-          key={num}
-          seatNumber={num}
-          studentData={sheetData[num]}
-          status={statuses[num] || "none"}
-          onPresent={() => onPresent(num)}
-          onAbsent={() => onAbsent(num)}
-          disabled={isEmptySeat(sheetData[num])}
-          blocked={!isEmptySeat(sheetData[num]) && isBlocked(num)}
-        />
-      ))}
-    </div>
-  );
-}
-
 function SelectButtonContainer({ onClick, isSending }: { onClick: () => void; isSending: boolean }) {
   return (
     <div
@@ -332,11 +299,33 @@ function Footer() {
   );
 }
 
-// Row data: each row has seats in descending order
-const row1 = Array.from({ length: 16 }, (_, i) => 16 - i); // 16, 15, ..., 1
-const row2 = Array.from({ length: 16 }, (_, i) => 32 - i); // 32, 31, ..., 17
-const row3 = Array.from({ length: 16 }, (_, i) => 48 - i); // 48, 47, ..., 33
-const ALL_SEATS = [...row1, ...row2, ...row3]; // All 48 seats
+// 1F 좌석 배치 (2026-2학기 좌석배치도 기준, 총 56석: 1~56번) - 가로/세로 반전
+// row1~3: 1~48번 (16열), row5: 49~56번 (드문드문 배치, row4는 통로)
+const SEAT_POSITIONS_1F: { num: number; col: number; row: number }[] = [
+  { num: 1, col: 1, row: 1 }, { num: 2, col: 2, row: 1 }, { num: 3, col: 3, row: 1 }, { num: 4, col: 4, row: 1 },
+  { num: 5, col: 5, row: 1 }, { num: 6, col: 6, row: 1 }, { num: 7, col: 7, row: 1 }, { num: 8, col: 8, row: 1 },
+  { num: 9, col: 9, row: 1 }, { num: 10, col: 10, row: 1 }, { num: 11, col: 11, row: 1 }, { num: 12, col: 12, row: 1 },
+  { num: 13, col: 13, row: 1 }, { num: 14, col: 14, row: 1 }, { num: 15, col: 15, row: 1 }, { num: 16, col: 16, row: 1 },
+  { num: 17, col: 1, row: 2 }, { num: 18, col: 2, row: 2 }, { num: 19, col: 3, row: 2 }, { num: 20, col: 4, row: 2 },
+  { num: 21, col: 5, row: 2 }, { num: 22, col: 6, row: 2 }, { num: 23, col: 7, row: 2 }, { num: 24, col: 8, row: 2 },
+  { num: 25, col: 9, row: 2 }, { num: 26, col: 10, row: 2 }, { num: 27, col: 11, row: 2 }, { num: 28, col: 12, row: 2 },
+  { num: 29, col: 13, row: 2 }, { num: 30, col: 14, row: 2 }, { num: 31, col: 15, row: 2 }, { num: 32, col: 16, row: 2 },
+  { num: 33, col: 1, row: 3 }, { num: 34, col: 2, row: 3 }, { num: 35, col: 3, row: 3 }, { num: 36, col: 4, row: 3 },
+  { num: 37, col: 5, row: 3 }, { num: 38, col: 6, row: 3 }, { num: 39, col: 7, row: 3 }, { num: 40, col: 8, row: 3 },
+  { num: 41, col: 9, row: 3 }, { num: 42, col: 10, row: 3 }, { num: 43, col: 11, row: 3 }, { num: 44, col: 12, row: 3 },
+  { num: 45, col: 13, row: 3 }, { num: 46, col: 14, row: 3 }, { num: 47, col: 15, row: 3 }, { num: 48, col: 16, row: 3 },
+  { num: 49, col: 1, row: 5 }, { num: 50, col: 2, row: 5 }, { num: 51, col: 3, row: 5 }, { num: 52, col: 5, row: 5 },
+  { num: 53, col: 9, row: 5 }, { num: 54, col: 10, row: 5 }, { num: 55, col: 11, row: 5 }, { num: 56, col: 13, row: 5 },
+];
+// 출입문 위치 (5행, 7열/15열)
+const ENTRANCE_POSITIONS_1F: { col: number; row: number }[] = [
+  { col: 7, row: 5 },
+  { col: 15, row: 5 },
+];
+const ALL_SEATS = SEAT_POSITIONS_1F.map((p) => p.num); // 총 56개
+
+const GRID_NATURAL_WIDTH = 16 * 104.434 + 15 * 8;
+const GRID_NATURAL_HEIGHT = 4 * 91.379 + 24 + 4 * 8;
 
 export default function Floor1({ onNavigateBack }: Floor1Props) {
   const { selectedPeriod, setSelectedPeriod } = useAutoPeriod();
@@ -347,6 +336,17 @@ export default function Floor1({ onNavigateBack }: Floor1Props) {
   const { data: sheetData, unavailableMap, loading, error } = useGoogleSheet("Weekly(1F)");
   const { scale } = useResponsiveScale({ baseWidth: 1920, baseHeight: 1080 });
   const initializedRef = useRef(false);
+  const gridWrapperRef = useRef<HTMLDivElement>(null);
+  const [gridScale, setGridScale] = useState(1);
+
+  useLayoutEffect(() => {
+    const wrapper = gridWrapperRef.current;
+    if (!wrapper || loading) return;
+    const availH = wrapper.clientHeight;
+    const availW = wrapper.clientWidth;
+    const s = Math.min(availH / GRID_NATURAL_HEIGHT, availW / GRID_NATURAL_WIDTH, 1);
+    setGridScale(s);
+  }, [loading]);
 
   useEffect(() => {
     if (!loading && !initializedRef.current) {
@@ -411,7 +411,7 @@ export default function Floor1({ onNavigateBack }: Floor1Props) {
   const handleSubmit = async () => {
     setIsSending(true);
     try {
-      const allSeats = [...row1, ...row2, ...row3].sort((a, b) => a - b);
+      const allSeats = [...ALL_SEATS].sort((a, b) => a - b);
       const rows = allSeats.map((seatNum) => {
         const status = currentStatuses[seatNum];
         return {
@@ -469,15 +469,43 @@ export default function Floor1({ onNavigateBack }: Floor1Props) {
 
               {/* Word Container */}
               <div
-                className="content-stretch flex flex-1 items-center justify-center px-[20px] py-[16px] relative shrink-0 w-full"
+                className="flex flex-col flex-1 min-h-0 gap-[28px] px-[20px] py-[16px] relative w-full items-center"
                 data-name="Word Container"
               >
-                <div className="content-stretch flex flex-col gap-[28px] items-center justify-center relative shrink-0">
-                  <StateBar selectedPeriod={selectedPeriod} onSelectPeriod={setSelectedPeriod} />
-                  <div className="content-stretch flex flex-col gap-[36px] items-center justify-center relative shrink-0">
-                    <SeatRow seats={row1} sheetData={sheetData} statuses={currentStatuses} onPresent={handlePresent} onAbsent={handleAbsent} isBlocked={isBlocked} />
-                    <SeatRow seats={row2} sheetData={sheetData} statuses={currentStatuses} onPresent={handlePresent} onAbsent={handleAbsent} isBlocked={isBlocked} />
-                    <SeatRow seats={row3} sheetData={sheetData} statuses={currentStatuses} onPresent={handlePresent} onAbsent={handleAbsent} isBlocked={isBlocked} />
+                <StateBar selectedPeriod={selectedPeriod} onSelectPeriod={setSelectedPeriod} />
+
+                {/* Grid Area - auto-scale to fit */}
+                <div ref={gridWrapperRef} className="flex-1 min-h-0 w-full flex items-center justify-center overflow-hidden">
+                  <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(16, auto)',
+                    gridTemplateRows: 'repeat(3, auto) 24px auto',
+                    gap: '8px',
+                    transform: `scale(${gridScale})`,
+                    transformOrigin: 'center center',
+                  }}>
+                    {SEAT_POSITIONS_1F.map(({ num, col, row }) => (
+                      <div key={num} style={{ gridColumn: col, gridRow: row }}>
+                        <Seat
+                          seatNumber={num}
+                          studentData={sheetData[num]}
+                          status={currentStatuses[num] || "none"}
+                          onPresent={() => handlePresent(num)}
+                          onAbsent={() => handleAbsent(num)}
+                          disabled={isEmptySeat(sheetData[num])}
+                          blocked={!isEmptySeat(sheetData[num]) && isBlocked(num)}
+                        />
+                      </div>
+                    ))}
+                    {ENTRANCE_POSITIONS_1F.map(({ col, row }) => (
+                      <div
+                        key={`door-${col}-${row}`}
+                        style={{ gridColumn: col, gridRow: row }}
+                        className="flex items-center justify-center rounded-[4px] border-2 border-black/20 bg-white/30 h-[91.379px] w-[104.434px]"
+                      >
+                        <p className="font-['Pretendard:SemiBold',sans-serif] text-[14px] text-black/40">출입문</p>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>

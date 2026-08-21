@@ -279,45 +279,24 @@ function Footer() {
   );
 }
 
-// 3F 좌석 배치도 기준 (총 27석) - 5열 9행 그리드
+// 3F 좌석 배치 (2026-2학기 좌석배치도 기준, 총 27석: 102~128번) - 10열 8행 그리드 (가로/세로 반전)
+// row1: 왼쪽 벽(102~108), row4~5: 안쪽 2열 책상(121~128), row8: 오른쪽 벽(109~117), 10열: 하단(118~120)+출입문
 const SEAT_POSITIONS: { num: number; col: number; row: number }[] = [
-  // Left wall (col 1, rows 1-7)
-  { num: 84, col: 1, row: 1 },
-  { num: 83, col: 1, row: 2 },
-  { num: 82, col: 1, row: 3 },
-  { num: 81, col: 1, row: 4 },
-  { num: 80, col: 1, row: 5 },
-  { num: 79, col: 1, row: 6 },
-  { num: 78, col: 1, row: 7 },
-  // Center-left (col 2)
-  { num: 85, col: 2, row: 1 },
-  { num: 86, col: 2, row: 3 },
-  { num: 87, col: 2, row: 4 },
-  { num: 88, col: 2, row: 5 },
-  // Center-right (col 3)
-  { num: 95, col: 3, row: 1 },
-  { num: 94, col: 3, row: 3 },
-  { num: 93, col: 3, row: 4 },
-  { num: 92, col: 3, row: 5 },
-  // Right wall (col 5, rows 1-9)
-  { num: 96, col: 5, row: 1 },
-  { num: 97, col: 5, row: 2 },
-  { num: 98, col: 5, row: 3 },
-  { num: 99, col: 5, row: 4 },
-  { num: 100, col: 5, row: 5 },
-  { num: 101, col: 5, row: 6 },
-  { num: 102, col: 5, row: 7 },
-  { num: 103, col: 5, row: 8 },
-  { num: 104, col: 5, row: 9 },
-  // Bottom center (row 9)
-  { num: 89, col: 2, row: 9 },
-  { num: 90, col: 3, row: 9 },
-  { num: 91, col: 4, row: 9 },
+  { num: 108, col: 1, row: 1 }, { num: 124, col: 1, row: 4 }, { num: 125, col: 1, row: 5 }, { num: 109, col: 1, row: 8 },
+  { num: 107, col: 2, row: 1 }, { num: 110, col: 2, row: 8 },
+  { num: 106, col: 3, row: 1 }, { num: 123, col: 3, row: 4 }, { num: 126, col: 3, row: 5 }, { num: 111, col: 3, row: 8 },
+  { num: 105, col: 4, row: 1 }, { num: 122, col: 4, row: 4 }, { num: 127, col: 4, row: 5 }, { num: 112, col: 4, row: 8 },
+  { num: 104, col: 5, row: 1 }, { num: 121, col: 5, row: 4 }, { num: 128, col: 5, row: 5 }, { num: 113, col: 5, row: 8 },
+  { num: 103, col: 6, row: 1 }, { num: 114, col: 6, row: 8 },
+  { num: 102, col: 7, row: 1 }, { num: 115, col: 7, row: 8 },
+  { num: 116, col: 8, row: 8 },
+  { num: 117, col: 9, row: 8 },
+  { num: 120, col: 10, row: 4 }, { num: 119, col: 10, row: 5 }, { num: 118, col: 10, row: 6 },
 ];
 const ALL_SEATS = SEAT_POSITIONS.map((p) => p.num);
 
-const GRID_NATURAL_WIDTH = 5 * 104.434 + 4 * 6;
-const GRID_NATURAL_HEIGHT = 9 * 91.379 + 8 * 6;
+const GRID_NATURAL_WIDTH = 10 * 104.434 + 9 * 6;
+const GRID_NATURAL_HEIGHT = 8 * 91.379 + 7 * 6;
 
 export default function Floor3({ onNavigateBack }: Floor3Props) {
   const { selectedPeriod, setSelectedPeriod } = useAutoPeriod();
@@ -467,8 +446,8 @@ export default function Floor3({ onNavigateBack }: Floor3Props) {
                 <div ref={gridWrapperRef} className="flex-1 min-h-0 flex items-center justify-center overflow-hidden">
                   <div style={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(5, auto)',
-                    gridTemplateRows: 'repeat(9, auto)',
+                    gridTemplateColumns: 'repeat(10, auto)',
+                    gridTemplateRows: 'repeat(8, auto)',
                     gap: '6px',
                     transform: `scale(${gridScale})`,
                     transformOrigin: 'center center',
@@ -487,7 +466,7 @@ export default function Floor3({ onNavigateBack }: Floor3Props) {
                       </div>
                     ))}
                     <div
-                      style={{ gridColumn: 1, gridRow: 9 }}
+                      style={{ gridColumn: 10, gridRow: 1 }}
                       className="flex items-center justify-center rounded-[4px] border-2 border-black/20 bg-white/30 h-[91.379px] w-[104.434px]"
                     >
                       <p className="font-['Pretendard:SemiBold',sans-serif] text-[14px] text-black/40">출입문</p>

@@ -3,10 +3,10 @@ import { APPS_SCRIPT_URL } from "../config";
 
 const SHEET_ID = "1GZRZ31mAZ2jGK9FBum9s_1skQjY50RYyQ-PSy3MXfXg";
 
-// 시트별 고정 데이터 범위 (끝 행)
+// 시트별 고정 데이터 범위 (끝 행) - 2026-2학기 좌석배치도 기준 (1F 56석, 2F 45석, 3F 27석)
 const SHEET_END_ROW: Record<string, number> = {
-  "Weekly(1F)": 54,
-  "Weekly(2F)": 35,
+  "Weekly(1F)": 62,
+  "Weekly(2F)": 51,
   "Weekly(3F)": 33,
 };
 

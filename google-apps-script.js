@@ -31,10 +31,10 @@ var DAY_NAMES = ["일", "월", "화", "수", "목", "금", "토"];
 var YAJA_DAYS = [1, 2, 3, 5]; // 월, 화, 수, 금
 var DATA_START_ROW = 7; // 헤더 6행 이후 데이터 시작
 
-// 시트별 고정 끝 행
+// 시트별 고정 끝 행 (2026-2학기 좌석배치도 기준: 1F 56석, 2F 45석, 3F 27석)
 var SHEET_END_ROW = {
-  "Weekly(1F)": 54,
-  "Weekly(2F)": 35,
+  "Weekly(1F)": 62,
+  "Weekly(2F)": 51,
   "Weekly(3F)": 33
 };
 
@@ -278,6 +278,7 @@ function getAvailability(sheetName, callbackName) {
     return jsonp({ error: err.toString() }, callbackName);
   }
 }
+
 
 // ── 헬퍼 ──────────────────────────────────────────────────
 
