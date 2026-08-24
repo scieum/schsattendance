@@ -279,19 +279,19 @@ function Footer() {
   );
 }
 
-// 3F 좌석 배치 (2026-2학기 좌석배치도 기준, 총 27석: 102~128번) - 10열 8행 그리드 (가로/세로 반전)
-// row1: 왼쪽 벽(102~108), row4~5: 안쪽 2열 책상(121~128), row8: 오른쪽 벽(109~117), 10열: 하단(118~120)+출입문
+// 3F 좌석 배치 (2026-2학기 좌석배치도 기준, 총 27석: 102~128번) - 10열 8행 그리드 (상하 반전)
+// row8: 왼쪽 벽(102~108), row4~5: 안쪽 2열 책상(121~128), row1: 오른쪽 벽(109~117), 10열: 상단(118~120)+출입문
 const SEAT_POSITIONS: { num: number; col: number; row: number }[] = [
-  { num: 108, col: 1, row: 1 }, { num: 124, col: 1, row: 4 }, { num: 125, col: 1, row: 5 }, { num: 109, col: 1, row: 8 },
-  { num: 107, col: 2, row: 1 }, { num: 110, col: 2, row: 8 },
-  { num: 106, col: 3, row: 1 }, { num: 123, col: 3, row: 4 }, { num: 126, col: 3, row: 5 }, { num: 111, col: 3, row: 8 },
-  { num: 105, col: 4, row: 1 }, { num: 122, col: 4, row: 4 }, { num: 127, col: 4, row: 5 }, { num: 112, col: 4, row: 8 },
-  { num: 104, col: 5, row: 1 }, { num: 121, col: 5, row: 4 }, { num: 128, col: 5, row: 5 }, { num: 113, col: 5, row: 8 },
-  { num: 103, col: 6, row: 1 }, { num: 114, col: 6, row: 8 },
-  { num: 102, col: 7, row: 1 }, { num: 115, col: 7, row: 8 },
-  { num: 116, col: 8, row: 8 },
-  { num: 117, col: 9, row: 8 },
-  { num: 120, col: 10, row: 4 }, { num: 119, col: 10, row: 5 }, { num: 118, col: 10, row: 6 },
+  { num: 108, col: 1, row: 8 }, { num: 124, col: 1, row: 5 }, { num: 125, col: 1, row: 4 }, { num: 109, col: 1, row: 1 },
+  { num: 107, col: 2, row: 8 }, { num: 110, col: 2, row: 1 },
+  { num: 106, col: 3, row: 8 }, { num: 123, col: 3, row: 5 }, { num: 126, col: 3, row: 4 }, { num: 111, col: 3, row: 1 },
+  { num: 105, col: 4, row: 8 }, { num: 122, col: 4, row: 5 }, { num: 127, col: 4, row: 4 }, { num: 112, col: 4, row: 1 },
+  { num: 104, col: 5, row: 8 }, { num: 121, col: 5, row: 5 }, { num: 128, col: 5, row: 4 }, { num: 113, col: 5, row: 1 },
+  { num: 103, col: 6, row: 8 }, { num: 114, col: 6, row: 1 },
+  { num: 102, col: 7, row: 8 }, { num: 115, col: 7, row: 1 },
+  { num: 116, col: 8, row: 1 },
+  { num: 117, col: 9, row: 1 },
+  { num: 120, col: 10, row: 5 }, { num: 119, col: 10, row: 4 }, { num: 118, col: 10, row: 3 },
 ];
 const ALL_SEATS = SEAT_POSITIONS.map((p) => p.num);
 
@@ -466,7 +466,7 @@ export default function Floor3({ onNavigateBack }: Floor3Props) {
                       </div>
                     ))}
                     <div
-                      style={{ gridColumn: 10, gridRow: 1 }}
+                      style={{ gridColumn: 10, gridRow: 8 }}
                       className="flex items-center justify-center rounded-[4px] border-2 border-black/20 bg-white/30 h-[91.379px] w-[104.434px]"
                     >
                       <p className="font-['Pretendard:SemiBold',sans-serif] text-[14px] text-black/40">출입문</p>

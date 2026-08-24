@@ -299,28 +299,28 @@ function Footer() {
   );
 }
 
-// 1F 좌석 배치 (2026-2학기 좌석배치도 기준, 총 56석: 1~56번) - 가로/세로 반전
+// 1F 좌석 배치 (2026-2학기 좌석배치도 기준, 총 56석: 1~56번) - 좌우 반전
 // row1~3: 1~48번 (16열), row5: 49~56번 (드문드문 배치, row4는 통로)
 const SEAT_POSITIONS_1F: { num: number; col: number; row: number }[] = [
-  { num: 1, col: 1, row: 1 }, { num: 2, col: 2, row: 1 }, { num: 3, col: 3, row: 1 }, { num: 4, col: 4, row: 1 },
-  { num: 5, col: 5, row: 1 }, { num: 6, col: 6, row: 1 }, { num: 7, col: 7, row: 1 }, { num: 8, col: 8, row: 1 },
-  { num: 9, col: 9, row: 1 }, { num: 10, col: 10, row: 1 }, { num: 11, col: 11, row: 1 }, { num: 12, col: 12, row: 1 },
-  { num: 13, col: 13, row: 1 }, { num: 14, col: 14, row: 1 }, { num: 15, col: 15, row: 1 }, { num: 16, col: 16, row: 1 },
-  { num: 17, col: 1, row: 2 }, { num: 18, col: 2, row: 2 }, { num: 19, col: 3, row: 2 }, { num: 20, col: 4, row: 2 },
-  { num: 21, col: 5, row: 2 }, { num: 22, col: 6, row: 2 }, { num: 23, col: 7, row: 2 }, { num: 24, col: 8, row: 2 },
-  { num: 25, col: 9, row: 2 }, { num: 26, col: 10, row: 2 }, { num: 27, col: 11, row: 2 }, { num: 28, col: 12, row: 2 },
-  { num: 29, col: 13, row: 2 }, { num: 30, col: 14, row: 2 }, { num: 31, col: 15, row: 2 }, { num: 32, col: 16, row: 2 },
-  { num: 33, col: 1, row: 3 }, { num: 34, col: 2, row: 3 }, { num: 35, col: 3, row: 3 }, { num: 36, col: 4, row: 3 },
-  { num: 37, col: 5, row: 3 }, { num: 38, col: 6, row: 3 }, { num: 39, col: 7, row: 3 }, { num: 40, col: 8, row: 3 },
-  { num: 41, col: 9, row: 3 }, { num: 42, col: 10, row: 3 }, { num: 43, col: 11, row: 3 }, { num: 44, col: 12, row: 3 },
-  { num: 45, col: 13, row: 3 }, { num: 46, col: 14, row: 3 }, { num: 47, col: 15, row: 3 }, { num: 48, col: 16, row: 3 },
-  { num: 49, col: 1, row: 5 }, { num: 50, col: 2, row: 5 }, { num: 51, col: 3, row: 5 }, { num: 52, col: 5, row: 5 },
-  { num: 53, col: 9, row: 5 }, { num: 54, col: 10, row: 5 }, { num: 55, col: 11, row: 5 }, { num: 56, col: 13, row: 5 },
+  { num: 1, col: 16, row: 1 }, { num: 2, col: 15, row: 1 }, { num: 3, col: 14, row: 1 }, { num: 4, col: 13, row: 1 },
+  { num: 5, col: 12, row: 1 }, { num: 6, col: 11, row: 1 }, { num: 7, col: 10, row: 1 }, { num: 8, col: 9, row: 1 },
+  { num: 9, col: 8, row: 1 }, { num: 10, col: 7, row: 1 }, { num: 11, col: 6, row: 1 }, { num: 12, col: 5, row: 1 },
+  { num: 13, col: 4, row: 1 }, { num: 14, col: 3, row: 1 }, { num: 15, col: 2, row: 1 }, { num: 16, col: 1, row: 1 },
+  { num: 17, col: 16, row: 2 }, { num: 18, col: 15, row: 2 }, { num: 19, col: 14, row: 2 }, { num: 20, col: 13, row: 2 },
+  { num: 21, col: 12, row: 2 }, { num: 22, col: 11, row: 2 }, { num: 23, col: 10, row: 2 }, { num: 24, col: 9, row: 2 },
+  { num: 25, col: 8, row: 2 }, { num: 26, col: 7, row: 2 }, { num: 27, col: 6, row: 2 }, { num: 28, col: 5, row: 2 },
+  { num: 29, col: 4, row: 2 }, { num: 30, col: 3, row: 2 }, { num: 31, col: 2, row: 2 }, { num: 32, col: 1, row: 2 },
+  { num: 33, col: 16, row: 3 }, { num: 34, col: 15, row: 3 }, { num: 35, col: 14, row: 3 }, { num: 36, col: 13, row: 3 },
+  { num: 37, col: 12, row: 3 }, { num: 38, col: 11, row: 3 }, { num: 39, col: 10, row: 3 }, { num: 40, col: 9, row: 3 },
+  { num: 41, col: 8, row: 3 }, { num: 42, col: 7, row: 3 }, { num: 43, col: 6, row: 3 }, { num: 44, col: 5, row: 3 },
+  { num: 45, col: 4, row: 3 }, { num: 46, col: 3, row: 3 }, { num: 47, col: 2, row: 3 }, { num: 48, col: 1, row: 3 },
+  { num: 49, col: 16, row: 5 }, { num: 50, col: 15, row: 5 }, { num: 51, col: 14, row: 5 }, { num: 52, col: 12, row: 5 },
+  { num: 53, col: 8, row: 5 }, { num: 54, col: 7, row: 5 }, { num: 55, col: 6, row: 5 }, { num: 56, col: 4, row: 5 },
 ];
-// 출입문 위치 (5행, 7열/15열)
+// 출입문 위치 (5행, 2열/10열)
 const ENTRANCE_POSITIONS_1F: { col: number; row: number }[] = [
-  { col: 7, row: 5 },
-  { col: 15, row: 5 },
+  { col: 10, row: 5 },
+  { col: 2, row: 5 },
 ];
 const ALL_SEATS = SEAT_POSITIONS_1F.map((p) => p.num); // 총 56개
 

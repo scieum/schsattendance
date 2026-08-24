@@ -279,26 +279,26 @@ function Footer() {
   );
 }
 
-// 2F 좌석 배치 (2026-2학기 좌석배치도 기준, 총 45석: 57~101번) - 가로/세로 반전
-// row1: 왼쪽 벽(57~66), row2~7: 상단 벽(67~72)+하단 안쪽열(86~89), row4~5: 안쪽 2열 책상(90~101), row8: 오른쪽 벽(73~85)
+// 2F 좌석 배치 (2026-2학기 좌석배치도 기준, 총 45석: 57~101번) - 상하 반전
+// row8: 왼쪽 벽(57~66), row2~7: 하단 벽(67~72)+상단 안쪽열(86~89), row4~5: 안쪽 2열 책상(90~101), row1: 오른쪽 벽(73~85)
 const SEAT_POSITIONS_2F: { num: number; col: number; row: number }[] = [
-  { num: 67, col: 1, row: 2 }, { num: 68, col: 1, row: 3 }, { num: 69, col: 1, row: 4 }, { num: 70, col: 1, row: 5 }, { num: 71, col: 1, row: 6 }, { num: 72, col: 1, row: 7 },
-  { num: 66, col: 2, row: 1 }, { num: 73, col: 2, row: 8 },
-  { num: 65, col: 3, row: 1 }, { num: 95, col: 3, row: 4 }, { num: 96, col: 3, row: 5 }, { num: 74, col: 3, row: 8 },
-  { num: 64, col: 4, row: 1 }, { num: 94, col: 4, row: 4 }, { num: 97, col: 4, row: 5 }, { num: 75, col: 4, row: 8 },
-  { num: 63, col: 5, row: 1 }, { num: 93, col: 5, row: 4 }, { num: 98, col: 5, row: 5 }, { num: 76, col: 5, row: 8 },
-  { num: 62, col: 6, row: 1 }, { num: 77, col: 6, row: 8 },
-  { num: 61, col: 7, row: 1 }, { num: 92, col: 7, row: 4 }, { num: 99, col: 7, row: 5 }, { num: 78, col: 7, row: 8 },
-  { num: 60, col: 8, row: 1 }, { num: 91, col: 8, row: 4 }, { num: 100, col: 8, row: 5 }, { num: 79, col: 8, row: 8 },
-  { num: 59, col: 9, row: 1 }, { num: 80, col: 9, row: 8 },
-  { num: 58, col: 10, row: 1 }, { num: 90, col: 10, row: 4 }, { num: 101, col: 10, row: 5 }, { num: 81, col: 10, row: 8 },
-  { num: 57, col: 11, row: 1 }, { num: 82, col: 11, row: 8 },
-  { num: 83, col: 12, row: 8 },
-  { num: 84, col: 13, row: 8 },
-  { num: 89, col: 14, row: 3 }, { num: 88, col: 14, row: 4 }, { num: 87, col: 14, row: 5 }, { num: 86, col: 14, row: 6 }, { num: 85, col: 14, row: 8 },
+  { num: 67, col: 1, row: 7 }, { num: 68, col: 1, row: 6 }, { num: 69, col: 1, row: 5 }, { num: 70, col: 1, row: 4 }, { num: 71, col: 1, row: 3 }, { num: 72, col: 1, row: 2 },
+  { num: 66, col: 2, row: 8 }, { num: 73, col: 2, row: 1 },
+  { num: 65, col: 3, row: 8 }, { num: 95, col: 3, row: 5 }, { num: 96, col: 3, row: 4 }, { num: 74, col: 3, row: 1 },
+  { num: 64, col: 4, row: 8 }, { num: 94, col: 4, row: 5 }, { num: 97, col: 4, row: 4 }, { num: 75, col: 4, row: 1 },
+  { num: 63, col: 5, row: 8 }, { num: 93, col: 5, row: 5 }, { num: 98, col: 5, row: 4 }, { num: 76, col: 5, row: 1 },
+  { num: 62, col: 6, row: 8 }, { num: 77, col: 6, row: 1 },
+  { num: 61, col: 7, row: 8 }, { num: 92, col: 7, row: 5 }, { num: 99, col: 7, row: 4 }, { num: 78, col: 7, row: 1 },
+  { num: 60, col: 8, row: 8 }, { num: 91, col: 8, row: 5 }, { num: 100, col: 8, row: 4 }, { num: 79, col: 8, row: 1 },
+  { num: 59, col: 9, row: 8 }, { num: 80, col: 9, row: 1 },
+  { num: 58, col: 10, row: 8 }, { num: 90, col: 10, row: 5 }, { num: 101, col: 10, row: 4 }, { num: 81, col: 10, row: 1 },
+  { num: 57, col: 11, row: 8 }, { num: 82, col: 11, row: 1 },
+  { num: 83, col: 12, row: 1 },
+  { num: 84, col: 13, row: 1 },
+  { num: 89, col: 14, row: 6 }, { num: 88, col: 14, row: 5 }, { num: 87, col: 14, row: 4 }, { num: 86, col: 14, row: 3 }, { num: 85, col: 14, row: 1 },
 ];
-// 출입문 위치 (위쪽 벽 오른쪽, 12~14열)
-const ENTRANCE_2F = { row: 1, colStart: 12, colEnd: 14 };
+// 출입문 위치 (아래쪽 벽 오른쪽, 12~14열)
+const ENTRANCE_2F = { row: 8, colStart: 12, colEnd: 14 };
 const ALL_SEATS = SEAT_POSITIONS_2F.map((p) => p.num); // 총 45개
 
 const GRID_NATURAL_WIDTH = 14 * 104.434 + 13 * 8;
