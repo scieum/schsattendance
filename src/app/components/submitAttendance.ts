@@ -13,15 +13,13 @@ interface SubmitPayload {
 
 /**
  * 출석 데이터를 Apps Script로 전송합니다.
- * GET + no-cors 방식 (redirect/CORS 문제 없이 가장 안정적)
+ * POST + no-cors 방식 (본문에 JSON을 담아 전송 — GET 쿼리스트링은 좌석 수가
+ * 많은 1F(56석)에서 URL 길이 제한에 걸려 뒤쪽 좌석(49~56번)이 잘리는 문제가 있었음)
  */
 export async function submitAttendance(payload: SubmitPayload): Promise<void> {
-  const url = new URL(APPS_SCRIPT_URL);
-  url.searchParams.set("action", "submit");
-  url.searchParams.set("payload", JSON.stringify(payload));
-
-  await fetch(url.toString(), {
-    method: "GET",
+  await fetch(APPS_SCRIPT_URL, {
+    method: "POST",
     mode: "no-cors",
+    body: JSON.stringify(payload),
   });
 }
