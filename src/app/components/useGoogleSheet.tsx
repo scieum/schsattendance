@@ -3,12 +3,9 @@ import { APPS_SCRIPT_URL } from "../config";
 
 const SHEET_ID = "1GZRZ31mAZ2jGK9FBum9s_1skQjY50RYyQ-PSy3MXfXg";
 
-// 시트별 고정 데이터 범위 (끝 행) - 2026-2학기 좌석배치도 기준 (1F 56석, 2F 45석, 3F 27석)
-const SHEET_END_ROW: Record<string, number> = {
-  "Weekly(1F)": 62,
-  "Weekly(2F)": 51,
-  "Weekly(3F)": 33,
-};
+// 데이터 범위 끝 행. 좌석 수가 바뀌어도 코드를 고칠 필요가 없도록 넉넉하게 잡고,
+// 자리번호(B열)가 숫자가 아닌 행(하단 합계·서명 행)은 파싱 단계에서 걸러냅니다.
+const SHEET_END_ROW = 200;
 
 export interface SeatData {
   seatNumber: number;
@@ -96,7 +93,7 @@ function fetchSheetData(sheetName: string): Promise<string[][]> {
       `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq` +
       `?tqx=responseHandler:${callbackName}` +
       `&sheet=${encodeURIComponent(sheetName)}` +
-      `&range=B7:T${SHEET_END_ROW[sheetName] || ""}&headers=0`;
+      `&range=B7:T${SHEET_END_ROW}&headers=0`;
     script.onerror = () => {
       cleanup();
       reject(new Error("스크립트 로드 실패. 시트 이름 또는 네트워크를 확인해주세요."));
