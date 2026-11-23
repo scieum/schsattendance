@@ -60,7 +60,7 @@ function OptionContainer({
             </div>
           </div>
           <div className="content-stretch flex gap-[393px] items-center relative shrink-0 w-[707px]" data-name="Option Text Container">
-            <p className="font-['NanumSquare:Bold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[30px] text-black whitespace-nowrap">1층 자습실(3학년)</p>
+            <p className="font-['NanumSquare:Bold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[30px] text-black whitespace-nowrap">1층 자습실(1·2학년)</p>
             <OptionIconContainer isSelected={isSelected} />
           </div>
         </div>
@@ -130,9 +130,8 @@ function DifficultyOptions({ selectedOption, onSelectOption }: { selectedOption:
     <div className="h-[810px] relative shrink-0 w-full" data-name="Difficulty Options">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[39px] items-center pb-[54px] pt-[47px] px-[20px] relative size-full">
+          {/* 수능 이후: 1·2학년 모두 1층 사용, 2·3층 선택지 숨김 */}
           <OptionContainer isSelected={selectedOption === 0} onClick={() => onSelectOption(0)} />
-          <OptionContainer1 isSelected={selectedOption === 1} onClick={() => onSelectOption(1)} />
-          <OptionContainer2 isSelected={selectedOption === 2} onClick={() => onSelectOption(2)} />
         </div>
       </div>
     </div>

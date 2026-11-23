@@ -80,8 +80,8 @@ function Header({ onBack, presentCount }: { onBack: () => void; presentCount: nu
 
 function LevelBadge() {
   return (
-    <div className="bg-[rgba(255,192,19,0.12)] content-stretch flex items-start justify-between px-[12px] py-[8px] relative rounded-[8px] shrink-0 w-[162px]" data-name="LevelBadge">
-      <p className="font-['NanumSquare:ExtraBold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#ffc013] text-[26.912px] whitespace-nowrap">3학년 학생</p>
+    <div className="bg-[rgba(255,192,19,0.12)] content-stretch flex items-start justify-between px-[12px] py-[8px] relative rounded-[8px] shrink-0 w-fit" data-name="LevelBadge">
+      <p className="font-['NanumSquare:ExtraBold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#ffc013] text-[26.912px] whitespace-nowrap">1·2학년 학생</p>
     </div>
   );
 }
